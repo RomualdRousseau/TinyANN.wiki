@@ -23,62 +23,70 @@ For now, let build the weights manually. In this case it is not too hard. First 
 You will find in the sketch several configuration to test each of these behaviors; just comment/uncomment the behavior you want to experiment.
 
 Behavior 1: Go forward and stop when encountered an obstacle in front of
-#if defined(DEBUG_FRONT_SENSOR) // Front network
-  int w1 = 1;
-  int w2 = 0;
-  int w3 = 0;
-  int w4 = 1;
-  int w5 = 0;
-  int w6 = 0;
-  int w7 = 1;
-  int w8 = 0;
-  int w9 = 0;
+
+    #if defined(DEBUG_FRONT_SENSOR) // Front network
+    int w1 = 1;
+    int w2 = 0;
+    int w3 = 0;
+    int w4 = 1;
+    int w5 = 0;
+    int w6 = 0;
+    int w7 = 1;
+    int w8 = 0;
+    int w9 = 0;
+
 When the front sensor detect nothing (output is 1), let have the 2 motors run forward (output is 1).
 
 Behavior 2: Turn left or right to avoid an obstacle on the side
-> #elif defined(DEBUG_SIDE_SENSOR) // Side network
->   int w1 = 0;
->   int w2 = 1;
->   int w3 = 0;
->   int w4 = 0;
->   int w5 = 1;
->   int w6 = 0;
->   int w7 = 0;
->   int w8 = -1;
->   int w9 = 0;
+
+    #elif defined(DEBUG_SIDE_SENSOR) // Side network
+    int w1 = 0;
+    int w2 = 1;
+    int w3 = 0;
+    int w4 = 0;
+    int w5 = 1;
+    int w6 = 0;
+    int w7 = 0;
+    int w8 = -1;
+    int w9 = 0;
 When the side sensors detect something (output is 1), let have the 2 motors run in inverse directions (output is 1 and -1).
 
 Behavior 3: Escape if the robot is stuck (stop)
-> #elif defined(DEBUG_RANDOM_SENSOR) // Random network
->   int w1 = 0;
->   int w2 = 0;
->   int w3 = -1;
->   int w4 = 0;
->   int w5 = 0;
->   int w6 = -2;
->   int w7 = 0;
->   int w8 = 0;
->   int w9 = 2;
+
+    #elif defined(DEBUG_RANDOM_SENSOR) // Random network
+    int w1 = 0;
+    int w2 = 0;
+    int w3 = -1;
+    int w4 = 0;
+    int w5 = 0;
+    int w6 = -2;
+    int w7 = 0;
+    int w8 = 0;
+    int w9 = 2;
+
 When the robot is stopped (i.e. contrary of the front behavior so -1), let have the 2 motors run in inverse directions (output is 2 and -2) but overriding any other weights (2 > 1).
 
 Let sum up:
-> #else // Sum all networks (Front + Side + Random)
->   int w1 = 1;
->   int w2 = 1;
->   int w3 = -1;
->   int w4 = 1;
->   int w5 = 1;
->   int w6 = -2;
->   int w7 = 1;
->   int w8 = -1;
->   int w9 = 2;
+
+    #else // Sum all networks (Front + Side + Random)
+    int w1 = 1;
+    int w2 = 1;
+    int w3 = -1;
+    int w4 = 1;
+    int w5 = 1;
+    int w6 = -2;
+    int w7 = 1;
+    int w8 = -1;
+    int w9 = 2;
+
 And then build our network:
->   int x1 = frontSensor.fire();
->   int x2 = sideSensor.fire();
->   int x3 = frontController.fire(w1 * x1);
->   int x4 = sideController.fire(w2 * x2);
->   int x5 = escapeController.fire(w3 * x3);
->   motor_R.fire(w4 * x3 + w5 * x4 + w6 * x5);
->   motor_L.fire(w7 * x3 + w8 * x4 + w9 * x5);
+
+    int x1 = frontSensor.fire();
+    int x2 = sideSensor.fire();
+    int x3 = frontController.fire(w1 * x1);
+    int x4 = sideController.fire(w2 * x2);
+    int x5 = escapeController.fire(w3 * x3);
+    motor_R.fire(w4 * x3 + w5 * x4 + w6 * x5);
+    motor_L.fire(w7 * x3 + w8 * x4 + w9 * x5);
  
 You recognize the weighted sum coming from each neurons to the other neurons.
