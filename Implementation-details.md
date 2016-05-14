@@ -23,16 +23,16 @@ For now, let build the weights manually. In this case it is not too hard. First 
 You will find in the sketch several configuration to test each of these behaviors; just comment/uncomment the behavior you want to experiment.
 
 Behavior 1: Go forward and stop when encountered an obstacle in front of
-> #if defined(DEBUG_FRONT_SENSOR) // Front network
->   int w1 = 1;
->   int w2 = 0;
->   int w3 = 0;
->   int w4 = 1;
->   int w5 = 0;
->   int w6 = 0;
->   int w7 = 1;
->   int w8 = 0;
->   int w9 = 0;
+#if defined(DEBUG_FRONT_SENSOR) // Front network
+  int w1 = 1;
+  int w2 = 0;
+  int w3 = 0;
+  int w4 = 1;
+  int w5 = 0;
+  int w6 = 0;
+  int w7 = 1;
+  int w8 = 0;
+  int w9 = 0;
 When the front sensor detect nothing (output is 1), let have the 2 motors run forward (output is 1).
 
 Behavior 2: Turn left or right to avoid an obstacle on the side
