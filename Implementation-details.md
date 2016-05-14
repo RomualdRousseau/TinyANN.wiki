@@ -1,6 +1,6 @@
 To implement an ANN, we need a network of neurons connected to our sensors and motors:
 
-
+![neuronal_network](https://github.com/RomualdRousseau/TinyANN/blob/master/Instructable/images/neuronal_network.png)
 
 The down triangles are input neurons. The up triangles are output neurons. The parallelograms are hidden neurons.
 
