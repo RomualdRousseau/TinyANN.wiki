@@ -11,15 +11,15 @@ There is numerous models to build an ANN. Basically artificial neurons are littl
 
 One model is to define a neuron as following:
 
-
+![neuronal_network_ex1](https://github.com/RomualdRousseau/TinyANN/blob/master/Instructable/images/neuronal_network_ex1.png)
 
 If a neuron receives inputs (y1, y2 … yn) from n input neurons, the neurons will first sum up the inputs multiplied by the weight of each axons:
 
-Y1W1 + Y2W2 + Y3W3 + ... > T
+                                        Y1W1 + Y2W2 + Y3W3 + ... > T
 
 If this sum is greater than a potential threshold T, the neuron is activated and will pass this sum to a transfer function f. This function will then calculate a new output than will become the input of other neurons.
 
-
+![neuronal_network_ex2](https://github.com/RomualdRousseau/TinyANN/blob/master/Instructable/images/neuronal_network_ex2.png)
 
 This propagation will continue until to reach neurons without output connections.
 
@@ -31,7 +31,7 @@ Usually we distinguish 3 types of neurons:
 
 For a given number of neurons (input, hidden and output), we can connect them through all possible connections, creating an ANN:
 
-
+![neuronal_network_ex3](https://github.com/RomualdRousseau/TinyANN/blob/master/Instructable/images/neuronal_network_ex3.png)
 
 Ok, but why such thing can learn and produce a result?
 
