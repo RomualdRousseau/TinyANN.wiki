@@ -8,11 +8,13 @@ We need a transfer function. I used a PID function. I like this function because
 
 [https://en.wikipedia.org/wiki/PID_controller](https://en.wikipedia.org/wiki/PID_controller)
 
-The PID function has been implemented as a library. This function is very useful in robotic when you want balance a machine given sensor inputs (Copter, self-balancing machine …) I implemented this library with few goodies to correct PID raw implementation; bound the integration, minimize integration errors, and a mechanism to stabilize the PID when the input is discontinuous. I also implemented a very basic auto tuner used to calibrate the PID functions. This auto tuner suppose the input to be “clean” by using some low pass filter. If you have a look to the input neurons, you can see a low pass filter on all the “analogRead”.
+The PID function has been implemented as a library. This function is very useful in robotic when you want balance a machine given sensor inputs (Copter, self-balancing machine …) I implemented this library with few goodies to correct PID raw implementation; bound the integration, minimize integration errors, and a mechanism to stabilize the PID when the input is discontinuous. I also implemented a very basic auto tuner to calibrate the PID functions. This auto tuner suppose the input to be “clean” by using some low pass filter. If you have a look to the input neurons, you can see a low pass filter around all the “analogRead”:
+
+    m_val = (m_val * 3 + analogRead(m_pin)) / 4; // low pass filter
 
 Our neurons will force the motors to move in order to balance the sensors; a perfect behavior for a moving machine.
 
-And at last, we need to define our weights. Normally the weights are unknown and should be calculated through learning processes. ATTINY doesn’t have that power. An external computer can be used to feed the network with the weights. It is my next project.
+Finally, we need to define our weights. Normally the weights are unknown and should be calculated through learning processes. ATTINY doesn’t have that power. An external computer can be used to feed the network with the weights. It is my next project.
 
 For now, let build the weights manually. In this case it is not too hard. First we need to define several behaviors:
 
@@ -20,7 +22,7 @@ For now, let build the weights manually. In this case it is not too hard. First 
 * Behavior 2: Turn left or right to avoid an obstacle on the side
 * Behavior 3: Escape if the robot is stuck (stop)
 
-You will find in the sketch several configuration to test each of these behaviors; just comment/uncomment the behavior you want to experiment.
+You will find in the sketch several configuration to test each of these behaviors; just comment/uncomment the behavior you want to experiment in config.h
 
 Behavior 1: Go forward and stop when encountered an obstacle in front of
 
@@ -89,4 +91,4 @@ And then build our network:
     motor_R.fire(w4 * x3 + w5 * x4 + w6 * x5);
     motor_L.fire(w7 * x3 + w8 * x4 + w9 * x5);
  
-You recognize the weighted sum coming from each neurons to the other neurons.
+You should recognize the weighted sum forwarded from one neuron to other neurons.
