@@ -15,7 +15,7 @@ One model is to define a neuron as following:
 
 If a neuron receives inputs (y1, y2 … yn) from n input neurons, the neurons will first sum up the inputs multiplied by the weight of each axons:
 
-                                        Y1W1 + Y2W2 + Y3W3 + ... > T
+                                    Y1W1 + Y2W2 + Y3W3 + ... > T
 
 If this sum is greater than a potential threshold T, the neuron is activated and will pass this sum to a transfer function f. This function will then calculate a new output than will become the input of other neurons.
 
